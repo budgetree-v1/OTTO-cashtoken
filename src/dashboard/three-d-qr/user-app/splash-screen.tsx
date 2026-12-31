@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
+import { OttoClickBrand } from "../../../authentication/ottoclick-brand";
 
 const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
   useEffect(() => {
@@ -9,11 +10,7 @@ const SplashScreen = ({ onComplete }: { onComplete: () => void }) => {
 
   return (
     <div className="flex h-full flex-col items-center justify-center bg-gradient-to-b from-blue-700 to-blue-900 px-6 text-white">
-      <img
-        src="https://www.budgetree.in/Images/budgetree%20logo.svg"
-        alt="App logo"
-        className="mb-8 w-40 brightness-0 invert"
-      />
+      <OttoClickBrand white className="mb-8 w-48 h-auto" />
       <h1 className="mb-2 text-xl font-bold">3D QR Verify</h1>
       <p className="mb-10 text-center text-xs text-blue-100">
         Scan. Verify. Trust.

@@ -14,7 +14,7 @@ const SettingsScreen = ({ onBack }: { onBack: () => void }) => (
         <h3 className="mb-2 text-sm font-semibold text-gray-800">App Info</h3>
         <p className="text-xs text-gray-600">3D QR Verify v1.0.0</p>
         <p className="mt-1 text-xs text-gray-500">
-          Product authenticity verification powered by Budgetree
+          Product authenticity verification powered by OttoClick
         </p>
       </div>
 
