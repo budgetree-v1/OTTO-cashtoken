@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+@layer components {
+  .login-page {
+    background-color: #e8f0ec;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .login-green-bg {
+    background-color: #064e3b;
+  }
+
+  .login-green-text {
+    color: #064e3b;
+  }
+
+  .login-green-accent {
+    color: #065f46;
+  }
+
+  .login-green-btn {
+    background-color: #065f46;
+    color: #ffffff;
+  }
+
+  .login-green-btn:hover:not(:disabled) {
+    background-color: #064e3b;
+  }
+
+  .login-green-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .login-input {
+    border: 2px solid #86efac;
+    background-color: #ffffff;
+  }
+
+  .login-input:focus {
+    outline: none;
+    border-color: #065f46;
+    box-shadow: 0 0 0 3px #bbf7d0;
+  }
+
+  .login-info-box {
+    background-color: #dcfce7;
+    border: 1px solid #86efac;
+  }
+
+  /* Dashboard shell */
+  .dash-sidebar {
+    background: linear-gradient(180deg, #064e3b 0%, #053d2e 55%, #042f24 100%);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .dash-header {
+    font-family: "Poppins", sans-serif;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid #e5ebe8;
+    box-shadow: 0 4px 24px rgba(6, 78, 59, 0.06);
+  }
+
+  .dash-nav-item {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .dash-nav-item.dash-nav-active {
+    background: #ffffff;
+    color: #064e3b;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .dash-nav-item.dash-nav-active span {
+    color: #064e3b;
+  }
+
+  .dash-nav-item:hover:not(.dash-nav-active) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .dash-balance-pill {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1px solid #86efac;
+    color: #064e3b;
+  }
+
+  .dash-stat-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe8;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(6, 78, 59, 0.05);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .dash-stat-card:hover {
+    box-shadow: 0 8px 30px rgba(6, 78, 59, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .dash-chart-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe8;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px rgba(6, 78, 59, 0.06);
+  }
+
+  .dash-banner {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 40px rgba(6, 78, 59, 0.2);
+  }
+
+  .dash-badge {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #86efac;
+  }
+
+  .dash-section-label {
+    color: #065f46;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .dash-insight-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe8;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(6, 78, 59, 0.05);
+  }
+
+  .dash-insight-featured {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(6, 78, 59, 0.22);
+    color: #ffffff;
+  }
+
+  .dash-quick-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe8;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.05);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+
+  .dash-quick-card:hover {
+    border-color: #86efac;
+    box-shadow: 0 8px 28px rgba(6, 78, 59, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .dash-page-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe8;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px rgba(6, 78, 59, 0.06);
+  }
+
+  .dash-btn-primary {
+    background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .dash-btn-primary:hover {
+    background: linear-gradient(135deg, #047857 0%, #053d2e 100%);
+    box-shadow: 0 6px 20px rgba(6, 78, 59, 0.25);
+  }
+
+  .dash-search-input {
+    border: 1px solid #d1e7dd;
+    background: #f8faf9;
+    border-radius: 0.75rem;
+  }
+
+  .dash-search-input:focus {
+    outline: none;
+    border-color: #065f46;
+    box-shadow: 0 0 0 3px #bbf7d0;
+    background: #ffffff;
+  }
+}
