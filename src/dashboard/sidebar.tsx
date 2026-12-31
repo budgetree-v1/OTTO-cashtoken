@@ -12,7 +12,7 @@ import { BsBank } from "react-icons/bs";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 import { MdDashboard } from "react-icons/md";
-import budgetreeLogo from "../assets/budgetree-logo.svg";
+import { OttoClickBrand } from "../authentication/ottoclick-brand";
 import {
   THREE_D_QR_SCREENS,
   isThreeDQrPath,
@@ -63,12 +63,7 @@ const Sidebar = () => {
     <aside className="dash-sidebar w-[270px] h-full flex flex-col shrink-0 border-r border-white/10 shadow-2xl shadow-emerald-950/20">
       {/* Logo */}
       <div className="px-6 pt-8 pb-6 border-b border-white/10">
-        <img
-          src={budgetreeLogo}
-          alt="Budgetree"
-          className="h-9 w-auto"
-          style={{ filter: "brightness(0) invert(1)" }}
-        />
+        <OttoClickBrand white className="w-full h-auto" />
         <p className="mt-3 text-[11px] font-medium tracking-[0.2em] uppercase text-white/50">
           Cash Token Portal
         </p>

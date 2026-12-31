@@ -317,7 +317,7 @@ const AddFundsModal = ({ onClose, onBalanceChange }: Props) => {
         ) : !options?.upi && !options?.bank ? (
           <p className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
             {options
-              ? "Budgetree's UPI ID and bank account aren't set up on the server yet, so new requests are switched off."
+              ? "The UPI ID and bank account for payments aren't set up on the server yet, so new requests are switched off."
               : "The payment options could not be loaded. Close this and try again."}{" "}
             Earlier requests are still shown below.
           </p>

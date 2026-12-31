@@ -4,7 +4,8 @@ import toast from "react-hot-toast";
 import Cookies from "js-cookie";
 import { apiconnector } from "../utils/apiconnector";
 import { ALL_QRS_URL, OTP_API, PAYOUT_API } from "../apis/all-api";
-import budgetreeLogo from "../assets/budgetree-logo.svg";
+import ottoclickIcon from "../assets/ottoclick-icon.svg";
+import { OttoClickBrand } from "../authentication/ottoclick-brand";
 
 interface CashTokenClaimProps {
   tokenParam?: string | null;
@@ -516,12 +517,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
         <div className="max-w-md w-full mx-auto flex flex-col items-center">
           {/* Top Bar */}
           <div className="w-full flex items-center justify-between mb-6">
-            <img
-              src={budgetreeLogo}
-              alt="budgetree"
-              className="h-7 w-auto"
-              style={{ filter: "brightness(0) invert(1)" }}
-            />
+            <OttoClickBrand white className="h-5 w-auto" />
             <div className="flex items-center gap-1.5 bg-emerald-900/60 border border-emerald-600/40 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
               <span className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[10px]">
                 ✓
@@ -537,12 +533,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
               <span className="text-emerald-300 text-[10px] uppercase font-bold tracking-wider">
                 FROM
               </span>
-              <img
-                src={budgetreeLogo}
-                alt="budgetree"
-                className="h-3.5 w-auto"
-                style={{ filter: "brightness(0) invert(1)" }}
-              />
+              <OttoClickBrand white className="h-3.5 w-auto" />
             </div>
 
             {/* Connecting Vertical Line */}
@@ -661,12 +652,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
           </p>
           <p className="flex items-center justify-center gap-1">
             <span>Secured & powered by</span>
-            <img
-              src={budgetreeLogo}
-              alt="budgetree"
-              className="h-3 w-auto inline-block"
-              style={{ filter: "brightness(0) invert(1)" }}
-            />
+            <OttoClickBrand white className="h-3 w-auto inline-block" />
           </p>
         </div>
       </div>
@@ -685,12 +671,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
             <div className="max-w-md w-full mx-auto">
               {/* Header */}
               <div className="w-full flex items-center justify-between mb-5">
-                <img
-                  src={budgetreeLogo}
-                  alt="budgetree"
-                  className="h-7 w-auto"
-                  style={{ filter: "brightness(0) invert(1)" }}
-                />
+                <OttoClickBrand white className="h-5 w-auto" />
                 <div className="flex items-center gap-1.5 bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
                   <span className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-emerald-600 text-white text-[10px]">
                     ✓
@@ -831,15 +812,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
           </p>
           <p className="flex items-center justify-center gap-1">
             <span>Secured & powered by</span>
-            <img
-              src={budgetreeLogo}
-              alt="budgetree"
-              className="h-3.5 w-auto inline-block"
-              style={{
-                filter:
-                  "brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(1200%) hue-rotate(115deg) brightness(0.45)",
-              }}
-            />
+            <OttoClickBrand className="h-3.5 w-auto inline-block" />
           </p>
         </div>
       </div>
@@ -857,15 +830,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
       <div className="max-w-md w-full mx-auto flex flex-col">
         {/* Top Header Bar */}
         <div className="w-full flex items-center justify-between mb-5">
-          <img
-            src={budgetreeLogo}
-            alt="budgetree"
-            className="h-7 w-auto"
-            style={{
-              filter:
-                "brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(1200%) hue-rotate(115deg) brightness(0.45)",
-            }}
-          />
+          <OttoClickBrand className="h-5 w-auto" />
           <div className="flex items-center gap-1.5 bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
             <span className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-emerald-600 text-white text-[10px]">
               ✓
@@ -900,15 +865,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
                     onError={() => setLogoError(true)}
                   />
                 ) : (
-                  <img
-                    src={budgetreeLogo}
-                    alt="budgetree"
-                    className="w-12 sm:w-14 h-auto object-contain"
-                    style={{
-                      filter:
-                        "brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(1200%) hue-rotate(115deg) brightness(0.45)",
-                    }}
-                  />
+                  <img src={ottoclickIcon} alt="OttoClick" className="w-10 sm:w-12 h-auto" />
                 )}
               </div>
             </div>
@@ -1401,15 +1358,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
         </p>
         <p className="flex items-center justify-center gap-1">
           <span>Secured & powered by</span>
-          <img
-            src={budgetreeLogo}
-            alt="budgetree"
-            className="h-3.5 w-auto inline-block"
-            style={{
-              filter:
-                "brightness(0) saturate(100%) invert(18%) sepia(40%) saturate(1200%) hue-rotate(115deg) brightness(0.45)",
-            }}
-          />
+          <OttoClickBrand className="h-3.5 w-auto inline-block" />
         </p>
       </div>
     </div>

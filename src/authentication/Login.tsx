@@ -7,8 +7,7 @@ import Cookies from "js-cookie";
 import { HOME_PATH } from "../utils/routes";
 import OTPInput from "react-otp-input";
 import { Mail, Phone, ArrowLeft, CheckCircle2 } from "lucide-react";
-import { BudgetreeBrand } from "./budgetree-brand";
-import BudgetreeTreeIcon from "./budgetree-tree-icon";
+import { OttoClickBrand } from "./ottoclick-brand";
 
 /** Seconds before another code can be asked for. */
 const RESEND_AFTER = 30;
@@ -305,10 +304,7 @@ const Login = () => {
     <div className="min-h-screen login-page flex">
       {/* Left — green panel */}
       <div className="hidden lg:flex lg:w-1/2 login-green-bg flex-col justify-between p-12 xl:p-16 relative overflow-hidden">
-        {/* decorative tree watermark */}
-        {/* <BudgetreeTreeIcon className="absolute -right-16 top-1/2 -translate-y-1/2 w-72 h-72 text-white opacity-[0.07] pointer-events-none" /> */}
-
-        <BudgetreeBrand variant="white" align="left" logoClassName="h-10 w-auto" iconClassName="w-28 h-28" />
+        <OttoClickBrand white className="h-9 w-auto self-start" />
 
         <div className="relative z-10">
           <h1 className="text-4xl xl:text-5xl font-bold text-white leading-tight mb-5">
@@ -341,19 +337,14 @@ const Login = () => {
         <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-green-200 p-8 sm:p-10">
           {/* Mobile green header */}
           <div className="lg:hidden -mx-8 -mt-8 mb-8 px-6 py-8 rounded-t-2xl text-center login-green-bg relative overflow-hidden">
-            <BudgetreeTreeIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 text-white opacity-10 pointer-events-none" />
             <div className="relative z-10">
-              <BudgetreeBrand variant="white" logoClassName="h-8 w-auto mx-auto" iconClassName="w-20 h-20" />
+              <OttoClickBrand white className="h-7 w-auto mx-auto" />
               <h1 className="text-lg font-bold text-white mt-3">Cash Token</h1>
             </div>
           </div>
 
           <div className="hidden sm:flex justify-center mb-6">
-            <BudgetreeBrand
-              variant="green"
-              showIcon={false}
-              logoClassName="h-8 w-auto"
-            />
+            <OttoClickBrand className="h-7 w-auto" />
           </div>
 
           <div className="mb-8">
