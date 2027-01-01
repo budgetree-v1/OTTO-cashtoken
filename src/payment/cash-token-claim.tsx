@@ -19,6 +19,9 @@ interface QRData {
   tokenNumber?: string;
 }
 
+// Same rule as the server (VPA_REGEX in security.utils.ts)
+const VPA_REGEX = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/;
+
 export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
   tokenParam,
   onDone,
@@ -42,7 +45,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
   const [isVerifying, setIsVerifying] = useState(false);
   const [isSendingOtp, setIsSendingOtp] = useState(false);
 
-  // Payment Destination State (Bank Account only 1 time)
+  // Payment Destination State (UPI or bank account)
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "bank">("bank");
   const [vpa, setVpa] = useState("");
   const [email, setEmail] = useState("");
@@ -417,7 +420,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
   // Step 3 -> Receive ₹5 (Submit payout)
   const handleReceivePayout = async () => {
     if (paymentMethod === "upi") {
-      if (!vpa.trim() || !vpa.includes("@")) {
+      if (!VPA_REGEX.test(vpa)) {
         toast.error("Please enter a valid UPI ID (e.g. name@bank)");
         return;
       }
@@ -822,7 +825,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
   // ==========================================
   // SCREENS 1, 2, 3: LANDING, OTP, PAYMENT METHOD
   // ==========================================
-  const isUpiValid = vpa.trim().length > 0 && vpa.includes("@");
+  const isUpiValid = VPA_REGEX.test(vpa);
   const isBankValid = accountNumber.length >= 9 && ifscCode.trim().length > 0;
 
   return (
@@ -1126,7 +1129,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
 
             {/* Tab Selector: UPI vs Bank Account */}
             <div className="bg-emerald-100/60 p-1.5 rounded-2xl flex gap-1.5 border border-emerald-200/60 shadow-inner">
-              {/* <button
+              <button
                 type="button"
                 onClick={() => setPaymentMethod("upi")}
                 className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition ${
@@ -1136,7 +1139,7 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
                 }`}
               >
                 <span className="text-amber-500">⚡</span> UPI
-              </button> */}
+              </button>
               <button
                 type="button"
                 onClick={() => setPaymentMethod("bank")}
@@ -1161,7 +1164,10 @@ export const CashTokenClaim: React.FC<CashTokenClaimProps> = ({
                     type="text"
                     placeholder="name@bank"
                     value={vpa}
-                    onChange={(e) => setVpa(e.target.value)}
+                    onChange={(e) => setVpa(e.target.value.replace(/\s/g, ""))}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     className="w-full bg-white border border-emerald-200/90 rounded-2xl px-4 py-3.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
                   />
                 </div>
